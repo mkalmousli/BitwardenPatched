@@ -77,4 +77,8 @@ def mark(src, stylesheet):
                      'pointer-events: none; background: linear-gradient(90deg, #047857, #34d399, #047857); }\n'
                      'popup-header h1::after { content: "PATCHED"; margin-inline-start: 8px; padding: 2px 7px; '
                      'border-radius: 99px; background: #047857; color: #fff; font-size: 9px; font-weight: 700; '
-                     'letter-spacing: .08em; vertical-align: middle; }\n')
+                     'letter-spacing: .08em; vertical-align: middle; }\n'
+                     # a tinted title bar works on both light and dark themes
+                     'popup-header header, popup-header [data-testid="title-bar"] { '
+                     'background-color: color-mix(in srgb, #10b981 20%, transparent) !important; '
+                     'border-bottom: 2px solid #10b981; }\n')

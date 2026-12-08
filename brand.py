@@ -1,6 +1,6 @@
 """Client identity and branding entry points."""
 import json
-import brand_about, theme
+import brand_about, brand_logos, theme
 from brand_images import stamp_all, NAME, PAGES
 from brand_android import android
 
@@ -12,6 +12,7 @@ def browser(src, sub):
     sub(src, '"__firefox__browser_specific_settings"', r'"id": "\{446900e4-[^}]*\}"',  # own add-on id, so it never collides with the official one
         f'"id": "nanowarden@mkalmousli.github.io", "update_url": "{PAGES}/firefox/updates.json"')
     stamp_all(src, "apps/browser/src/images/icon*.png")
+    brand_logos.web(src)
     theme.apply(src, ["libs", "apps/browser/src"])
     theme.mark(src, "apps/browser/src/popup/scss/popup.scss")
 
@@ -23,6 +24,8 @@ def desktop(src, sub):
     stamp_all(src, f"{res}/icon.png", f"{res}/icon.ico", f"{res}/icon.icns", f"{res}/dmg.icns", f"{res}/icons/*.png",
               f"{res}/icon.iconset/*.png", f"{res}/appx/*Logo.png", "apps/desktop/src/images/icon.png",
               "apps/desktop/src/images/icon.ico", "apps/desktop/src/images/icon-highlight*.png")
+    stamp_all(src, "apps/desktop/src/images/logo-*.png")
+    brand_logos.web(src)
     theme.apply(src, ["libs", "apps/desktop/src"])
     theme.mark(src, "apps/desktop/src/scss/base.scss")
     path = f"{src}/apps/desktop/electron-builder.json"

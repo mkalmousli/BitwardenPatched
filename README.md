@@ -31,7 +31,7 @@ Live badges. A red **FAILING** badge means the last build broke and the publishe
 | Android | [![android build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-android.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/android?filter=*-bwpm&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.android%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes, through the F-Droid repository |
 | Desktop | [![desktop build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-desktop.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=desktop-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.desktop%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Only through the [APT channel](docs/linux.md), where enabled |
 | Chrome, Chromium, Brave, Edge | [![browser build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-browser.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.browser%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes on Linux with the command below. No on Windows and macOS |
-| Firefox | [![browser build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-browser.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | No signed add-on yet | No |
+| Firefox | [![browser build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-browser.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.browser%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes on Linux with the command below. On Windows and macOS after a one-time install of the signed `.xpi` |
 
 ## Install the browser extension (Linux)
 
@@ -58,15 +58,18 @@ curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- e
 ```
 
 ```sh
+# Firefox
+curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- firefox
+```
+
+```sh
 # What is published, and what is set up on this machine
 curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- status
 ```
 
 To uninstall, use `sh -s -- remove brave` (or another browser name). The browser will say it is "managed by your organization"; that is this policy. Flatpak browsers are not supported. [Read the script](docs/install.sh) before running it.
 
-**Windows and macOS:** these browsers do not accept policy installs from outside their store on unmanaged computers. Download the zip from [Releases](../../releases), unzip it and use **Load unpacked**; it will not update itself.
-
-**Firefox:** it only installs add-ons signed by Mozilla, and no signed build is published yet.
+**Windows and macOS:** Chrome-family browsers do not accept policy installs from outside their store on unmanaged computers. Download the zip from [Releases](../../releases), unzip it and use **Load unpacked**; it will not update itself. Firefox users download the Mozilla-signed `.xpi` and open it with Firefox, which then keeps it updated.
 
 ## F-Droid repository (Android)
 
@@ -107,7 +110,7 @@ Go to [Releases](../../releases). Each release has notes with a file table (size
 |---|---|---|
 | `android` | `*-arm64-v8a.apk`, `*-armeabi-v7a.apk`, `*-x86_64.apk`, `*-x86.apk`, `*-universal.apk` | One APK per CPU architecture (most phones: `arm64-v8a`); universal works everywhere but is larger. Sideload on Android 8+, or use the F-Droid repo above for automatic updates |
 | `desktop` | `*-windows-x64-*`, `*-windows-arm64-*`, `*-linux-x64-*`, `*-linux-arm64-*`, `*-macos-x64-*`, `*-macos-arm64-*` | Windows: Setup installer or Portable exe. Linux: AppImage, deb, rpm or tar.gz. macOS: dmg. Pick the arm64 build on Apple Silicon or ARM Linux; not code-signed, so the OS warns on first launch |
-| `browser` | `*.crx`, `*chrome*.zip`, `*firefox*.zip` (`*.xpi` once signed) | On Linux use the [one-line install](#install-the-browser-extension-linux). Manually: Chrome/Edge/Brave: `chrome://extensions` → Developer mode → Load unpacked (unzip first). Firefox: `about:debugging` → Load Temporary Add-on |
+| `browser` | `*.crx`, `*chrome*.zip`, `*firefox*.zip` (`*.xpi`, signed by Mozilla) | On Linux use the [one-line install](#install-the-browser-extension-linux). Manually: Chrome/Edge/Brave: `chrome://extensions` → Developer mode → Load unpacked (unzip first). Firefox: `about:debugging` → Load Temporary Add-on |
 
 Log in with your normal Bitwarden account (cloud or self-hosted).
 

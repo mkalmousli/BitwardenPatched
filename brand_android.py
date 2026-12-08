@@ -2,7 +2,7 @@
 import glob, os
 import brand_about
 from brand_images import android_vector, DARK
-import theme
+import brand_logos, theme
 NAME = "Bitwarden Patched"
 
 def android(src, sub):
@@ -10,6 +10,7 @@ def android(src, sub):
     sub(src, 'translatable="false">Bitwarden</string>', r">Bitwarden<", f">{NAME}<")
     sub(src, 'applicationId = "com.x8bit.bitwarden"', r'(applicationId = "com.x8bit.bitwarden)"', r'\1.patched"')  # installs next to the official app
     theme.apply(src, ["app/src/main", "app/src/release", "ui/src/main"])
+    brand_logos.android(src)
     for layer, mono in (("foreground", False), ("monochrome", True)):
         found = glob.glob(f"{src}/app/src/*/res/drawable/ic_launcher_{layer}.xml")
         if not found:

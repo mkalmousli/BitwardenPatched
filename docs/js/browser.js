@@ -18,7 +18,7 @@ function guide(){
     +steps([get(zip,"Download zip"),"Open this address:"+command(b.ext),"Choose <b>Load Temporary Add-on</b> and pick the zip."]);
   if(system==="linux")return `<span class="pill ok">Updates itself</span>`+steps(["Paste into a terminal (it asks for your password):"+command(install(browser)),`Restart ${b.name}.`,"Done. The extension appears by itself."])
     +`<details><summary>Check or uninstall</summary>${command(install("status"))}${command(install("remove "+browser))}<p><small><a href="install.sh">Read the script</a>. Flatpak browsers are not supported.</small></p></details>`;
-  if(browser==="firefox")return steps([get(xpi,"Add to Firefox"),"Confirm in Firefox."]);
+  if(browser==="firefox")return `<span class="pill ok">Updates itself</span>`+steps([get(xpi,"Download signed add-on"),"Open the file with Firefox, or drag it into a Firefox window.","Confirm <b>Add</b>."]);
   return `<span class="pill wait">Does not update itself</span>`+steps([get(zip,"Download zip")+" then unzip it.","Open this address:"+command(b.ext),"Switch on <b>Developer mode</b>.","Click <b>Load unpacked</b> and pick the unzipped folder."]);
 }
 function render(){
