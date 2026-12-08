@@ -4,7 +4,7 @@ on:
   workflow_dispatch: {inputs: {force: {description: Rebuild existing releases, type: boolean, default: false}}}
   push: {branches: [main], paths: ["*.py", "scripts/**", fingerprint.txt, .github/workflows/build.yml]}
 concurrency: {group: build, cancel-in-progress: true}
-permissions: {contents: write, packages: read, pages: write}
+permissions: {contents: write, packages: read, pages: write, id-token: write, attestations: write}
 env: {FORCE_BUILD: "${{ github.event.inputs.force || 'false' }}", GH_TOKEN: "${{ github.token }}", GITHUB_TOKEN: "${{ github.token }}"}
 defaults: {run: {shell: bash}}
 jobs:
@@ -75,12 +75,11 @@ jobs:
           echo "${{ secrets.CRX_KEY_B64 }}" | base64 -d > "$RUNNER_TEMP/crx.pem"
           CRX_KEY="$RUNNER_TEMP/crx.pem" REL="${{ steps.v.outputs.tag }}" AMO_KEY="${{ secrets.AMO_KEY }}" AMO_SECRET="${{ secrets.AMO_SECRET }}" python3 ext.py "${{ steps.v.outputs.tag }}"
       - if: steps.has.outputs.yes
-        run: |
-          python3 release.py ${{ matrix.target }} "${{ steps.v.outputs.tag }}" "${{ steps.v.outputs.ph }}" > notes.md
-          (cd out && sha256sum * > SHA256SUMS)
-          gh release delete "${{ steps.v.outputs.tag }}" --cleanup-tag -y 2>/dev/null || true
-          title="Bitwarden Patched $(echo ${{ matrix.target }} | sed 's/./\U&/') ${{ steps.v.outputs.tag }}"
-          gh release create "${{ steps.v.outputs.tag }}" out/* --title "$title" --notes-file notes.md
+        env: {APT_SIGNING_KEY: "${{ secrets.APT_SIGNING_KEY }}", APT_SIGNING_FINGERPRINT: "${{ vars.APT_SIGNING_FINGERPRINT }}"}
+        run: bash scripts/publish_release.sh '${{ matrix.target }}' '${{ steps.v.outputs.tag }}' '${{ steps.v.outputs.ph }}'
+      - if: steps.has.outputs.yes
+        uses: actions/attest-build-provenance@v2   # records that this workflow built these exact files
+        with: {subject-path: "out/*"}
       - if: steps.has.outputs.yes
         run: bash scripts/record_state.sh '${{ matrix.target }}' '${{ steps.v.outputs.tag }}' '${{ steps.v.outputs.ph }}'
       - if: steps.has.outputs.yes && matrix.target == 'desktop'
@@ -96,3 +95,5 @@ jobs:
           echo "KS_PASS=${{ secrets.KS_PASS }}" >> $GITHUB_ENV
       - if: steps.has.outputs.yes
         run: python3 sitegen.py
+      - if: steps.has.outputs.yes && matrix.target == 'browser'
+        run: test ! -f work/signing-failed   # everything else is published; a missing Firefox signature must still be loud

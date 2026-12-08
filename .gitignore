@@ -3,3 +3,5 @@ work/
 out/
 .venv/
 node_modules/
+.env
+.env.*

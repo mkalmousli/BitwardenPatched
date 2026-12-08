@@ -29,7 +29,7 @@ def desktop_label(name):
     what = ("installer" if "Setup" in name else "portable" if "Portable" in name else
             next((e for e in ("AppImage", "deb", "rpm", "dmg", "zip", "tar.gz") if name.endswith(e)), "file"))
     note = {"installer": "Standard Windows installer.", "portable": "Single exe, no install needed.", "AppImage": "Runs on most Linux distributions: `chmod +x` and run.",
-            "deb": "Debian, Ubuntu, Mint and derivatives.", "rpm": "Fedora, RHEL and openSUSE derivatives.", "dmg": "Drag to Applications. Unsigned: right-click, Open the first time.",
+            "deb": "Debian, Ubuntu, Mint and derivatives.", "rpm": "Fedora, RHEL and openSUSE derivatives. Signed with the release key.", "dmg": "Drag to Applications. Unsigned: right-click, Open the first time.",
             "zip": "Unpack and run.", "tar.gz": "Unpack and run."}.get(what, "")
     return f"{ {'windows': 'Windows', 'linux': 'Linux', 'macos': 'macOS'}[m[1]]} {m[2]}, {what}", note
 
@@ -80,6 +80,8 @@ else:
               f"- **Firefox / Chrome with automatic updates:** use the `.xpi` / `.crx` below (update manifests are served from {SITE}).",
               "- Zips work everywhere as an unpacked extension but do not update themselves.", ""]
 lines += ["## Downloads", "", "| File | For | Size | SHA-256 |", "|---|---|---|---|", *rows, "",
+          f"**Verify:** `SHA256SUMS.asc` signs the checksums with the [release key]({SITE}/signing-key.asc), and "
+          f"`gh attestation verify <file> -R {REPO}` shows that this repository's workflow built a file.", "",
           "Full checksums are in the `SHA256SUMS` asset. GitHub also attaches the repository source (`Source code`, zip and tar.gz) to every release.", ""]
 if target == "android":
     lines += [f"APK signing certificate SHA-256: `{FP}`", ""]

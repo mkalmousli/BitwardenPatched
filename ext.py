@@ -31,6 +31,10 @@ def chrome(version, pem):
     return {"chrome/updates.xml": xml}  # the crx copy is for the website button
 
 
+def firefox_version(upstream, build):
+    return ".".join([*upstream.split(".")[:3], str(build)])
+
+
 def firefox(version):
     src = glob.glob("out/*browser*firefox*.zip")[0]
     if not os.environ.get("AMO_KEY"):
@@ -38,16 +42,20 @@ def firefox(version):
         return {}
     shutil.rmtree("work/ff", ignore_errors=True)
     zipfile.ZipFile(src).extractall("work/ff")
-    try:  # AMO refuses a version it has already signed, e.g. a rebuild of the same upstream release
+    # AMO signs each version once, so append the run number: rebuilds stay signable and reach installed copies.
+    m = json.load(open("work/ff/manifest.json"))
+    m["version"] = ver = firefox_version(m["version"], os.environ["GITHUB_RUN_NUMBER"])
+    json.dump(m, open("work/ff/manifest.json", "w"))
+    try:
         sh("npx", "-y", "web-ext", "sign", "--channel=unlisted", "-s", "work/ff", "-a", "work/ffsigned",
-           f"--api-key={os.environ['AMO_KEY']}", f"--api-secret={os.environ['AMO_SECRET']}")
+           env={**os.environ, "WEB_EXT_API_KEY": os.environ["AMO_KEY"], "WEB_EXT_API_SECRET": os.environ["AMO_SECRET"]})
     except sp.CalledProcessError:
-        print("Firefox signing failed, skipping")
+        print("::error::Firefox signing failed; see the web-ext output above")
+        open("work/signing-failed", "w").close()
         return {}
     xpi = glob.glob("work/ffsigned/*.xpi")[0]
     out = f"out/bitwarden-patched-{version}.xpi"
     shutil.copy(xpi, out)
-    ver = json.load(open("work/ff/manifest.json"))["version"]
     upd = {"addons": {"nanowarden@mkalmousli.github.io": {"updates": [{
         "version": ver, "update_link": f"{ASSET}/{os.path.basename(out)}",
         "update_hash": "sha256:" + hashlib.sha256(open(out, "rb").read()).hexdigest()}]}}}

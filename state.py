@@ -19,7 +19,7 @@ def record(target, tag, ph):
     state = load()
     state.setdefault(target, [])
     assets = [{"name": os.path.basename(f), "size": os.path.getsize(f), "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest()}
-              for f in sorted(glob.glob(f"{HERE}/out/*")) if not f.endswith("SHA256SUMS")]
+              for f in sorted(glob.glob(f"{HERE}/out/*")) if not os.path.basename(f).startswith("SHA256SUMS")]
     entry = {"tag": tag, "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "patches": ph, "assets": assets}
     state[target] = [entry] + [e for e in state[target] if e["tag"] != tag]
     state[target].sort(key=lambda e: e["built"], reverse=True)
