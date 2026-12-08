@@ -1,6 +1,6 @@
 # Bitwarden Patched
 
-[![Latest release](https://img.shields.io/github/v/release/mkalmousli/BitwardenPatched?style=flat-square&color=0f766e)](../../releases) [![Downloads](https://img.shields.io/github/downloads/mkalmousli/BitwardenPatched/total?style=flat-square&color=175ddc)](../../releases) [![Build](https://img.shields.io/github/actions/workflow/status/mkalmousli/BitwardenPatched/build.yml?style=flat-square)](../../actions) [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey?style=flat-square)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/mkalmousli/BitwardenPatched/total?style=flat-square&color=175ddc)](../../releases) [![Build](https://img.shields.io/github/actions/workflow/status/mkalmousli/BitwardenPatched/build.yml?style=flat-square)](../../actions) [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey?style=flat-square)](LICENSE)
 
 **Patched, automatically updated builds of the official Bitwarden apps for every platform:**
 
@@ -21,6 +21,52 @@ available, builds it, and publishes the result on the [Releases](../../releases)
 - If an upstream change breaks a patch, the build fails loudly.
 
 **Website:** https://mkalmousli.github.io/BitwardenPatched (one-click install links and latest downloads)
+
+## Status
+
+Live badges. A client is up to date when **built** matches **upstream**; a new upstream release can take about 6 hours plus build time.
+
+| Client | Official release | Published here | Updates itself |
+|---|---|---|---|
+| Android | ![upstream](https://img.shields.io/github/v/release/bitwarden/android?filter=*-bwpm&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.android%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes, through the F-Droid repository |
+| Desktop | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=desktop-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.desktop%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Only through the [APT channel](docs/linux.md), where enabled |
+| Chrome, Chromium, Brave, Edge | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.browser%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes on Linux with the command below. No on Windows and macOS |
+| Firefox | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | No signed add-on yet | No |
+
+## Install the browser extension (Linux)
+
+One command per browser. It adds a browser policy (asks for `sudo`), then the browser downloads the extension and keeps it updated. Restart the browser afterwards.
+
+```sh
+# Chrome
+curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- chrome
+```
+
+```sh
+# Chromium
+curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- chromium
+```
+
+```sh
+# Brave
+curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- brave
+```
+
+```sh
+# Edge
+curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- edge
+```
+
+```sh
+# What is published, and what is set up on this machine
+curl -fsSL https://mkalmousli.github.io/BitwardenPatched/install.sh | sh -s -- status
+```
+
+To uninstall, use `sh -s -- remove brave` (or another browser name). The browser will say it is "managed by your organization"; that is this policy. Flatpak browsers are not supported. [Read the script](docs/install.sh) before running it.
+
+**Windows and macOS:** these browsers do not accept policy installs from outside their store on unmanaged computers. Download the zip from [Releases](../../releases), unzip it and use **Load unpacked**; it will not update itself.
+
+**Firefox:** it only installs add-ons signed by Mozilla, and no signed build is published yet.
 
 ## F-Droid repository (Android)
 
@@ -45,9 +91,9 @@ Website download buttons always link to release assets. Pages stores only static
 update manifests and the bounded F-Droid APK set. Signed APT packages and indices live in a
 [rolling release](docs/linux.md); RPM, AppImage and tar.gz support other Linux distributions.
 
-## Browser extension auto-updates
+## Browser extension publishing
 
-Releases include a self-updating `.xpi` (Firefox) and `.crx` (Chrome family), served with update manifests from the website. The Firefox build is signed through Mozilla's unlisted channel and needs the repo secrets `AMO_KEY` and `AMO_SECRET`; without them only the zip and CRX are produced. Chrome on Windows/macOS accepts off-store CRX files only via enterprise policy.
+Update manifests are served from the website and point at release assets: a `.crx` for the Chrome family, and a Mozilla-signed `.xpi` for Firefox. Signing for Firefox uses Mozilla's unlisted channel and needs the repo secrets `AMO_KEY` and `AMO_SECRET`; without them only the zips and the CRX are produced. After adding them, run the build workflow with `force=true`.
 
 ## Branding
 
@@ -63,7 +109,7 @@ Go to [Releases](../../releases). Each release has notes with a file table (size
 |---|---|---|
 | `android` | `*-arm64-v8a.apk`, `*-armeabi-v7a.apk`, `*-x86_64.apk`, `*-x86.apk`, `*-universal.apk` | One APK per CPU architecture (most phones: `arm64-v8a`); universal works everywhere but is larger. Sideload on Android 8+, or use the F-Droid repo above for automatic updates |
 | `desktop` | `*-windows-x64-*`, `*-windows-arm64-*`, `*-linux-x64-*`, `*-linux-arm64-*`, `*-macos-x64-*`, `*-macos-arm64-*` | Windows: Setup installer or Portable exe. Linux: AppImage, deb, rpm or tar.gz. macOS: dmg. Pick the arm64 build on Apple Silicon or ARM Linux; not code-signed, so the OS warns on first launch |
-| `browser` | `*.xpi`, `*.crx`, `*chrome*.zip`, `*firefox*.zip` | Chrome/Edge/Brave: `chrome://extensions` → Developer mode → Load unpacked (unzip first). Firefox: `about:debugging` → Load Temporary Add-on |
+| `browser` | `*.crx`, `*chrome*.zip`, `*firefox*.zip` (`*.xpi` once signed) | On Linux use the [one-line install](#install-the-browser-extension-linux). Manually: Chrome/Edge/Brave: `chrome://extensions` → Developer mode → Load unpacked (unzip first). Firefox: `about:debugging` → Load Temporary Add-on |
 
 Log in with your normal Bitwarden account (cloud or self-hosted).
 
@@ -78,9 +124,8 @@ Every change is listed here; there are no others. Rules find their file by a sni
 | 3 | Android | App name `Bitwarden Patched`, application id `com.x8bit.bitwarden.patched` | Installs next to the official app, never replaces it | `brand_android.py` `android()` |
 | 4 | Browser | Extension name `Bitwarden Patched` and an "unofficial build" description | Cannot be mistaken for the official extension | `brand.py` `browser()` |
 | 5 | Both | Fork badge added to the original icon | Visibly a fork, still recognisable | `brand.py` |
-| 7 | Android | One APK per ABI (`splits`), ABI digit appended to the version code | Smaller downloads, each indexable by F-Droid | `brand_android.py` `android()` |
 | 6 | Browser | Own Firefox add-on id and update URL, own Chrome update URL | Lets the fork self-update without colliding with the official add-on | `brand.py`, `ext.py` |
-
+| 7 | Android | One APK per ABI (`splits`), ABI digit appended to the version code | Smaller downloads, each indexable by F-Droid | `brand_android.py` `android()` |
 | 8 | All | About screens identify the patch and link to its repository | Clear attribution to upstream and the patch | `brand_about.py` |
 
 Not changed: encryption, networking, login and sync code. Anything the **server** enforces (attachment uploads, emergency access, Send files) still follows your account's plan.
