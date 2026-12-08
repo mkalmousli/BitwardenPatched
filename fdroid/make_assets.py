@@ -4,35 +4,18 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from PIL import Image, ImageDraw, ImageFont
-import brand
+import brand_images
 
 OUT = f"{HERE}/locale/en-US"
 FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"]
 font = lambda n: ImageFont.truetype(next(f for f in FONTS if os.path.exists(f)), n)
 
 
-def bez(p0, p1, p2, p3, n=24):
-    return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3))
-            for t in (i / n for i in range(1, n + 1))]
-
-
 def shield(size):
-    """The Bitwarden shield (white, blue left half) with the fork badge, on a transparent square."""
-    s = 8
-    img = Image.new("RGBA", (size * s, size * s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    k = size * s / 64
-    P = lambda pts: [(x * k, y * k) for x, y in pts]
-    outline = [(32, 8), (12, 16), (12, 32)] + bez((12, 32), (12, 44), (20, 51), (32, 56)) + bez((32, 56), (44, 51), (52, 44), (52, 32)) + [(52, 16)]
-    d.polygon(P(outline), fill="white")
-    left = [(32, 14), (32, 50)] + bez((32, 50), (23, 46), (18, 40), (18, 32)) + [(18, 19)]
-    d.polygon(P(left), fill="#175DDC")
-    badge = brand.fork_badge(int(size * s * .42))
-    img.alpha_composite(badge, (int(size * s * .56), int(size * s * .56)))
-    return img.resize((size, size), Image.LANCZOS)
+    return brand_images.logo(size)
 
 
-def gradient(w, h, c1="#0b2e3c", c2="#0f766e"):
+def gradient(w, h, c1="#052e24", c2="#047857"):
     g = Image.linear_gradient("L").resize((w, h)).rotate(0)
     return Image.composite(Image.new("RGB", (w, h), c2), Image.new("RGB", (w, h), c1), g)
 
@@ -49,7 +32,7 @@ def card(w, h, title, lines, shield_px, top=.12):
     centered(d, w, y, title, font(int(w * .075)), "white")
     y += int(w * .11)
     for l in lines:
-        centered(d, w, y, l, font(int(w * .04)), "#bfe9e3")
+        centered(d, w, y, l, font(int(w * .04)), "#bbf7d0")
         y += int(w * .06)
     return img.convert("RGB")
 
@@ -62,3 +45,12 @@ g.alpha_composite(shield(400), (56, 56))
 g.save(f"{HERE}/repo-icon.png")
 card(1024, 500, "Bitwarden Patched", ["Unofficial, auto-updated build", "of the open-source Bitwarden app"], 140, .06).save(f"{OUT}/featureGraphic.png")
 card(1080, 1920, "Bitwarden Patched", ["Unofficial patch, not the official app", "Client-side premium checks enabled", "Encryption and sync unchanged", "Source and full patch list:", "github.com/mkalmousli/", "BitwardenPatched", "Next: original Bitwarden screenshots"], 380, .10).save(f"{OUT}/phoneScreenshots/1.png")
+# Social preview for the website.
+og = gradient(1200, 630).convert("RGBA")
+og.alpha_composite(shield(380), (100, 125))
+d = ImageDraw.Draw(og)
+d.text((560, 180), "Bitwarden", font=font(92), fill="white")
+d.text((560, 285), "Patched", font=font(92), fill="#6ee7b7")
+d.text((564, 420), "Auto-updated Android, desktop", font=font(30), fill="#d1fae5")
+d.text((564, 462), "and browser builds, open source", font=font(30), fill="#d1fae5")
+og.convert("RGB").save(f"{os.path.dirname(HERE)}/docs/og.png")

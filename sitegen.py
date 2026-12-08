@@ -4,6 +4,7 @@ Android versions as an F-Droid repo, and browser extension update manifests.
 Runs after every build and on every commit; with nothing new in out/ it only refreshes the static parts."""
 import datetime, glob, json, os, shutil
 import pages, state
+from scripts import report
 from fdroid_index import fdroid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,6 +29,16 @@ def versions(site):
         json.dump(out, stream, indent=1)
 
 
+def build_status(site):
+    """data/status.json for the website and one shields.io endpoint file per client for the README."""
+    path = f"{HERE}/status.json"
+    data = json.load(open(path)) if os.path.exists(path) else {}
+    os.makedirs(f"{site}/data", exist_ok=True)
+    for name, content in [("status", data), *((f"badge-{t}", report.badge(t, data.get(t))) for t in report.TARGETS)]:
+        with open(f"{site}/data/{name}.json", "w") as stream:
+            json.dump(content, stream)
+
+
 def fill(site):
     shutil.copytree(f"{HERE}/docs", site, dirs_exist_ok=True)  # the whole site lives at /
     if os.path.isdir(f"{HERE}/work/extra"):
@@ -43,6 +54,7 @@ def fill(site):
             for path in glob.glob(f"{site}/{directory}/{suffix}"):
                 os.remove(path)
     fdroid(site, REPO)
+    build_status(site)
     versions(site)
 
 

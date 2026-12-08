@@ -1,16 +1,22 @@
 """Android application identity and ABI versioning."""
 import glob, os
 import brand_about
-from brand_images import vector_badge
+from brand_images import android_vector, DARK
+import theme
 NAME = "Bitwarden Patched"
 
 def android(src, sub):
     brand_about.android(src, sub)
     sub(src, 'translatable="false">Bitwarden</string>', r">Bitwarden<", f">{NAME}<")
     sub(src, 'applicationId = "com.x8bit.bitwarden"', r'(applicationId = "com.x8bit.bitwarden)"', r'\1.patched"')  # installs next to the official app
-    for f in glob.glob(f"{src}/app/src/*/res/drawable/ic_launcher_foreground.xml"):
-        text = open(f).read()
-        open(f, "w").write(text.replace("</vector>", vector_badge() + "</vector>"))
+    theme.apply(src, ["app/src/main", "app/src/release", "ui/src/main"])
+    for layer, mono in (("foreground", False), ("monochrome", True)):
+        found = glob.glob(f"{src}/app/src/*/res/drawable/ic_launcher_{layer}.xml")
+        if not found:
+            raise SystemExit(f"RULE BROKEN, upstream changed: launcher {layer}")
+        for f in found:
+            open(f, "w").write(android_vector(mono))
+    sub(src, 'name="ic_launcher_background"', r'(name="ic_launcher_background">)#[0-9a-fA-F]{8}', rf"\g<1>#FF{DARK}")
     # One APK per ABI plus a universal one. The version code gets an ABI digit so each can be installed and indexed separately.
     # CI builds one ABI per job (NANO_ABI); without it, all of them plus a universal APK in one go.
     abi = os.environ.get("NANO_ABI", "")

@@ -87,7 +87,7 @@ if target == "android":
     lines += [f"APK signing certificate SHA-256: `{FP}`", ""]
 lines += ["## What is patched", "",
           "- The client-side premium check is always on (built-in TOTP codes and other local features).",
-          "- Own name, application id and a fork badge on the original logo.",
+          "- Own name, application id, logo and a green theme.",
           {"android": "- Android: one APK per CPU architecture.", "browser": "- Own Firefox add-on id and Chrome update channel.",
            "desktop": "- Own app name and id, no auto-update from Bitwarden's servers, no code signing."}[target],
           f"- Nothing else changes. [Full patch list]({'https://github.com/' + REPO}#patches).", "",

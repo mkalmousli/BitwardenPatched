@@ -5,7 +5,7 @@
 <meta name="description" content="Download patched, auto-updated builds of the open-source Bitwarden apps for Android (per-CPU APKs, F-Droid repo), Windows, Linux and macOS desktop, and the Firefox, Chrome, Brave and Edge extensions. Built from every upstream release.">
 <meta name="keywords" content="Bitwarden, Bitwarden APK, Bitwarden F-Droid, Bitwarden TOTP, Bitwarden premium features, Vaultwarden client, Bitwarden fork, password manager">
 <link rel="canonical" href="https://mkalmousli.github.io/BitwardenPatched/">
-<meta name="theme-color" content="#0f766e"><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#047857"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Bitwarden Patched">
 <meta property="og:title" content="Bitwarden Patched: auto-updated Bitwarden APK and browser extension">
@@ -40,10 +40,11 @@
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<header><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b2e3c"/><path d="M32 8 12 16v16c0 12 8 19 20 24 12-5 20-12 20-24V16z" fill="#fff"/><path d="M32 14v36c-9-4-14-10-14-18V19z" fill="#175ddc"/><circle cx="48" cy="48" r="13" fill="#fff"/><circle cx="48" cy="48" r="11" fill="#0f766e"/><g stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M43 41v4l5 3v5M53 41v4l-5 3"/><circle cx="43" cy="41" r="2" fill="#0f766e"/><circle cx="53" cy="41" r="2" fill="#0f766e"/><circle cx="48" cy="54" r="2" fill="#0f766e"/></g></svg>
+<header><img class="logo" src="favicon.svg" alt="" width="28" height="28">
 <b>Bitwarden Patched</b><a href="#status">Status</a><a href="https://github.com/mkalmousli/BitwardenPatched"><svg class="i fill"><use href="#gh"/></svg><span>GitHub</span></a></header>
 
 <main id="main">
+<a id="alert" class="alert" href="#status" hidden></a>
 <div class="hero"><h1>Bitwarden, patched and kept current.</h1>
 <p class="lead">Unofficial builds of the open-source Bitwarden apps with built-in authenticator codes enabled. What do you want to install it on?</p></div>
 <nav class="cards" aria-label="Choose your device">
@@ -85,7 +86,7 @@
 <details><summary>Is this official?</summary><p>No. It is an unofficial fork of the open-source Bitwarden clients, not affiliated with Bitwarden Inc.</p></details>
 <details><summary>Which APK do I need?</summary><p>Most phones since 2017 need <b>arm64-v8a</b>, and the download button picks for you. Older 32-bit phones: <b>armeabi-v7a</b>. Emulators and Chromebooks: <b>x86_64</b>.</p></details>
 <details><summary>Does it replace the official app?</summary><p>No. The Android app id is <code>com.x8bit.bitwarden.patched</code>, so both install side by side. You sign in with your normal account.</p></details>
-<details><summary>What is patched?</summary><p>The client-side premium check, plus name, app id and logo badge. Encryption, networking and sync are untouched, and anything the server enforces still follows your plan. <a href="https://github.com/mkalmousli/BitwardenPatched#patches">Patch list</a>.</p></details>
+<details><summary>What is patched?</summary><p>The client-side premium check, plus our own name, app id, logo and green theme. Encryption, networking and sync are untouched, and anything the server enforces still follows your plan. <a href="https://github.com/mkalmousli/BitwardenPatched#patches">Patch list</a>.</p></details>
 <details><summary>Is it allowed?</summary><p>The clients are GPL-3.0, so modifying and redistributing them is permitted. Bitwarden's hosted service has its own terms; self-hosting is the intended setup.</p></details>
 <details><summary>Why does my browser say it is managed?</summary><p>The Linux install command adds a browser policy so the extension can update itself. Run it again with <code>remove</code> and your browser's name to undo it.</p></details>
 </section>

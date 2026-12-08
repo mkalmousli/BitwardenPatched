@@ -28,3 +28,4 @@ section{scroll-margin-top:10px}
 summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--a);border-bottom:2px solid var(--a);transform:rotate(-45deg);margin:0 12px 0 2px;flex:none}
 details[open]>summary::before{transform:rotate(45deg)}
 h1{text-wrap:balance}
+.alert{display:block;margin:12px 0;padding:12px 16px;border-radius:12px;background:#b91c1c;color:#fff;font-weight:700;text-decoration:none}.alert[hidden]{display:none}

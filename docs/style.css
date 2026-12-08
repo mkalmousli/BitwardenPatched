@@ -1,5 +1,5 @@
-:root{--a:#0f766e;--a2:#14b8a6;--bg:#fff;--ink:#0f2a28;--mut:#5b716e;--line:#e2ecea;--soft:#f2f8f7;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--a:#2dd4bf;--a2:#14b8a6;--bg:#081a1b;--ink:#e6f4f2;--mut:#90b0ab;--line:#1a3b3b;--soft:#0e2527;--on:#042f2e}}
+:root{--a:#047857;--a2:#10b981;--bg:#fff;--ink:#0b2a1e;--mut:#547064;--line:#dcede4;--soft:#f0f9f4;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--a:#34d399;--a2:#10b981;--bg:#071a13;--ink:#e6f4ec;--mut:#8fb3a2;--line:#173d2e;--soft:#0d2a1f;--on:#052e24}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 a,button,summary{touch-action:manipulation}button,.btn,summary{-webkit-user-select:none;user-select:none}
 :focus:not(:focus-visible){outline:none}:focus-visible{outline:2px solid var(--a2);outline-offset:2px}

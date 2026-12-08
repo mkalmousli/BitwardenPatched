@@ -1,0 +1,27 @@
+name: report
+on:
+  workflow_run: {workflows: [build], types: [completed]}
+  workflow_dispatch: {inputs: {run: {description: Build run id, required: true}}}
+concurrency: {group: report, cancel-in-progress: false}
+permissions: {contents: write, pages: write, actions: read}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}", GITHUB_TOKEN: "${{ github.token }}", RUN: "${{ github.event.workflow_run.id || inputs.run }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Save the build result
+        run: |
+          git config user.name bitwarden-patched
+          git config user.email actions@users.noreply.github.com
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/report.py "$RUN"
+            git add status.json
+            git diff --cached --quiet && break
+            git commit -qm "status: build $RUN [skip ci]"
+            git push -q origin HEAD:main && break
+            sleep 5
+          done
+      - run: python3 sitegen.py

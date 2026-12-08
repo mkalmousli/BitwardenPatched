@@ -1,7 +1,7 @@
 """Client identity and branding entry points."""
-import glob, json
-import brand_about
-from brand_images import fork_badge, stamp, vector_badge, NAME, PAGES
+import json
+import brand_about, theme
+from brand_images import stamp_all, NAME, PAGES
 from brand_android import android
 
 def browser(src, sub):
@@ -11,13 +11,20 @@ def browser(src, sub):
         r'\1"Unofficial patch of Bitwarden. Source: https://github.com/mkalmousli/BitwardenPatched. Not affiliated with Bitwarden Inc."')
     sub(src, '"__firefox__browser_specific_settings"', r'"id": "\{446900e4-[^}]*\}"',  # own add-on id, so it never collides with the official one
         f'"id": "nanowarden@mkalmousli.github.io", "update_url": "{PAGES}/firefox/updates.json"')
-    for f in glob.glob(f"{src}/apps/browser/src/images/icon*.png"):
-        stamp(f)
+    stamp_all(src, "apps/browser/src/images/icon*.png")
+    theme.apply(src, ["libs", "apps/browser/src"])
+    theme.mark(src, "apps/browser/src/popup/scss/popup.scss")
 
 
 def desktop(src, sub):
     """Own name and app id so it installs next to the official desktop app; no signing, notarising or store packaging."""
     brand_about.desktop(src, sub)
+    res = "apps/desktop/resources"
+    stamp_all(src, f"{res}/icon.png", f"{res}/icon.ico", f"{res}/icon.icns", f"{res}/dmg.icns", f"{res}/icons/*.png",
+              f"{res}/icon.iconset/*.png", f"{res}/appx/*Logo.png", "apps/desktop/src/images/icon.png",
+              "apps/desktop/src/images/icon.ico", "apps/desktop/src/images/icon-highlight*.png")
+    theme.apply(src, ["libs", "apps/desktop/src"])
+    theme.mark(src, "apps/desktop/src/scss/base.scss")
     path = f"{src}/apps/desktop/electron-builder.json"
     cfg = json.load(open(path))
     cfg["productName"], cfg["appId"] = NAME, "com.bitwarden.desktop.patched"

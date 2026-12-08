@@ -24,14 +24,14 @@ available, builds it, and publishes the result on the [Releases](../../releases)
 
 ## Status
 
-Live badges. A client is up to date when **built** matches **upstream**; a new upstream release can take about 6 hours plus build time.
+Live badges. A red **FAILING** badge means the last build broke and the published version is the last good one. A client is up to date when **built** matches **upstream**; a new upstream release can take about 6 hours plus build time.
 
-| Client | Official release | Published here | Updates itself |
-|---|---|---|---|
-| Android | ![upstream](https://img.shields.io/github/v/release/bitwarden/android?filter=*-bwpm&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.android%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes, through the F-Droid repository |
-| Desktop | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=desktop-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.desktop%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Only through the [APT channel](docs/linux.md), where enabled |
-| Chrome, Chromium, Brave, Edge | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.browser%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes on Linux with the command below. No on Windows and macOS |
-| Firefox | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | No signed add-on yet | No |
+| Client | Build | Official release | Published here | Updates itself |
+|---|---|---|---|---|
+| Android | [![android build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-android.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/android?filter=*-bwpm&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.android%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes, through the F-Droid repository |
+| Desktop | [![desktop build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-desktop.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=desktop-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.desktop%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Only through the [APT channel](docs/linux.md), where enabled |
+| Chrome, Chromium, Brave, Edge | [![browser build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-browser.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | ![built](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fversions.json&query=%24.browser%5B0%5D.tag&label=built&color=0f766e&style=flat-square) | Yes on Linux with the command below. No on Windows and macOS |
+| Firefox | [![browser build](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fmkalmousli.github.io%2FBitwardenPatched%2Fdata%2Fbadge-browser.json)](../../actions/workflows/build.yml) | ![upstream](https://img.shields.io/github/v/release/bitwarden/clients?filter=browser-v*&label=upstream&style=flat-square) | No signed add-on yet | No |
 
 ## Install the browser extension (Linux)
 
@@ -97,9 +97,7 @@ Update manifests are served from the website and point at release assets: a `.cr
 
 ## Branding
 
-To avoid confusion with the official app, builds are marked as a fork: the app and extension are named
-**Bitwarden Patched**, the original Bitwarden logo and colours are kept with a small **fork badge** in the corner, the Android application id is `com.x8bit.bitwarden.patched` (it installs *next to* the
-official app instead of replacing it), and the browser extension carries the same name.
+So it is clearly not the official app, builds carry their own identity: the name **Bitwarden Patched**, our own logo (a green shield with a patch), a **green theme** in place of the blue, a green bar across the top of the desktop and browser windows and a **PATCHED** tag in the extension's titles. The Android application id is `com.x8bit.bitwarden.patched`, so it installs *next to* the official app.
 
 ## Downloads
 
@@ -123,7 +121,7 @@ Every change is listed here; there are no others. Rules find their file by a sni
 | 2 | Browser | `hasPremiumPersonally$` / `hasPremiumFromAnySource$` always `true` | Same gate in the extension | `build_targets.py` `clients_premium()` |
 | 3 | Android | App name `Bitwarden Patched`, application id `com.x8bit.bitwarden.patched` | Installs next to the official app, never replaces it | `brand_android.py` `android()` |
 | 4 | Browser | Extension name `Bitwarden Patched` and an "unofficial build" description | Cannot be mistaken for the official extension | `brand.py` `browser()` |
-| 5 | Both | Fork badge added to the original icon | Visibly a fork, still recognisable | `brand.py` |
+| 5 | All | Own logo, green theme (same contrast as upstream), green top bar and PATCHED tag | Cannot be mistaken for the official app | `brand_images.py`, `theme.py` |
 | 6 | Browser | Own Firefox add-on id and update URL, own Chrome update URL | Lets the fork self-update without colliding with the official add-on | `brand.py`, `ext.py` |
 | 7 | Android | One APK per ABI (`splits`), ABI digit appended to the version code | Smaller downloads, each indexable by F-Droid | `brand_android.py` `android()` |
 | 8 | All | About screens identify the patch and link to its repository | Clear attribution to upstream and the patch | `brand_about.py` |
