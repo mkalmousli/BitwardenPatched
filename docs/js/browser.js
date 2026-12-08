@@ -1,24 +1,42 @@
-import {$, ic, dl, rel, cnt, copied} from "./common.js";
+import {$, ic, base, dl, rel, copied} from "./common.js";
 const me=navigator.brave?"brave":/Firefox\//.test(navigator.userAgent)?"firefox":/Edg\//.test(navigator.userAgent)?"edge":"chrome";
-const BROWSERS={firefox:{name:"Firefox",ext:"about:debugging#/runtime/this-firefox"},chrome:{name:"Chrome",ext:"chrome://extensions"},brave:{name:"Brave",ext:"brave://extensions"},edge:{name:"Edge",ext:"edge://extensions"}};
-function showBrowser(k){
-  document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.k===k);b.setAttribute("aria-selected",b.dataset.k===k)});
-  const v=rel.browser;$("bro").classList.remove("skeleton");
-  if(!v){$("bro").textContent="No browser release yet.";return}
-  const a=v.assets,zip=a.find(x=>/chrome\.zip$/.test(x.name)),ffzip=a.find(x=>/firefox\.zip$/.test(x.name)),
-    xpi=a.find(x=>x.name.endsWith(".xpi")),crx=a.find(x=>x.name.endsWith(".crx")),ver=v.tag.replace("browser-v","");
-  if(k==="firefox"){
-    $("bro").innerHTML=xpi?`<a class="btn full" href="${dl(xpi)}">${ic("dl")}<span>Add to Firefox<small>One click, then confirm. Updates itself. v${ver}</small></span></a>`
-      :`<p>The signed Firefox add-on is not available for this version yet.</p>`+(ffzip?`<a class="btn" href="${ffzip.release_url}">${ic("dl")}Firefox zip</a><p class="muted"><small>Temporary install: open <code>about:debugging#/runtime/this-firefox</code>, choose Load Temporary Add-on, pick the zip.</small></p>`:"");
-  }else{
-    const b=BROWSERS[k];
-    $("bro").innerHTML=`<p style="margin-top:0">${b.name} installs outside-store extensions in developer mode. About a minute. v${ver}</p>
-    <ol><li><a class="btn" href="${zip?zip.release_url:"#"}">${ic("dl")}Extension zip</a> then unzip it.</li>
-    <li>Open <code>${b.ext}</code> <button class="btn alt" id="ce" type="button" style="min-height:36px;padding:0 12px">${ic("copy")}Copy</button><br><small>Browsers block links to this page, so copy and paste it.</small></li>
-    <li>Switch on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and pick the unzipped folder.</li></ol>
-    ${crx?`<details><summary>Self-updating CRX (Linux, or by policy)</summary><p><a class="btn alt" href="${dl(crx)}">${ic("dl")}.crx</a></p><p class="muted"><small>Drag it onto the extensions page. Chrome on Windows and macOS only accepts it through an extension policy.</small></p></details>`:""}`;
-    $("ce").onclick=()=>navigator.clipboard.writeText(b.ext).then(()=>copied($("ce"),ic("copy")+"Copy"));
-  }
+const BROWSERS={chrome:{name:"Chrome",ext:"chrome://extensions"},brave:{name:"Brave",ext:"brave://extensions"},edge:{name:"Edge",ext:"edge://extensions"},chromium:{name:"Chromium",ext:"chrome://extensions"},firefox:{name:"Firefox",ext:"about:debugging#/runtime/this-firefox"}};
+const SYSTEMS={linux:"Linux",other:"Windows or macOS"};
+let browser=me,system=/Linux/.test(navigator.platform)?"linux":"other";
+
+const command=text=>`<div class="cmd"><code>${text}</code><button class="btn alt" type="button" data-copy="${text}">${ic("copy")}Copy</button></div>`;
+const steps=list=>`<ol class="steps">${list.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+const install=what=>`curl -fsSL ${base}install.sh | sh -s -- ${what}`;
+
+function guide(){
+  const v=rel.browser;
+  if(!v)return "No browser release yet.";
+  const find=re=>v.assets.find(a=>re.test(a.name)),b=BROWSERS[browser],xpi=find(/\.xpi$/),
+    zip=find(browser==="firefox"?/firefox\.zip$/:/chrome\.zip$/);
+  const get=(a,label)=>a?`<a class="btn" href="${dl(a)}">${ic("dl")}${label}</a>`:"Not published for this version.";
+  if(browser==="firefox"&&!xpi)return `<p class="note"><b>Firefox is not ready yet.</b> It only keeps add-ons signed by Mozilla, and no signed build is published. You can try it until you close Firefox:</p>`
+    +steps([get(zip,"Download zip"),"Open this address:"+command(b.ext),"Choose <b>Load Temporary Add-on</b> and pick the zip."]);
+  if(system==="linux")return `<span class="pill ok">Updates itself</span>`+steps(["Paste into a terminal (it asks for your password):"+command(install(browser)),`Restart ${b.name}.`,"Done. The extension appears by itself."])
+    +`<details><summary>Check or uninstall</summary>${command(install("status"))}${command(install("remove "+browser))}<p><small><a href="install.sh">Read the script</a>. Flatpak browsers are not supported.</small></p></details>`;
+  if(browser==="firefox")return steps([get(xpi,"Add to Firefox"),"Confirm in Firefox."]);
+  return `<span class="pill wait">Does not update itself</span>`+steps([get(zip,"Download zip")+" then unzip it.","Open this address:"+command(b.ext),"Switch on <b>Developer mode</b>.","Click <b>Load unpacked</b> and pick the unzipped folder."]);
+}
+function render(){
+  const choose=(id,items,on,attrs)=>{
+    $(id).innerHTML=Object.entries(items).map(([k,n])=>`<button type="button" data-k="${k}" class="${k===on?"on":""}" ${attrs(k===on)}>${n}</button>`).join("");
+  };
+  choose("tabs",Object.fromEntries(Object.entries(BROWSERS).map(([k,b])=>[k,b.name])),browser,on=>`role="tab" aria-selected="${on}"`);
+  choose("sys",SYSTEMS,system,on=>`aria-pressed="${on}"`);
+  $("bro").classList.remove("skeleton");
+  $("bro").innerHTML=guide();
+  document.querySelectorAll("#tabs button").forEach(el=>el.onclick=()=>{browser=el.dataset.k;render()});
+  document.querySelectorAll("#sys button").forEach(el=>el.onclick=()=>{system=el.dataset.k;render()});
+  document.querySelectorAll("#bro [data-copy]").forEach(el=>el.onclick=()=>navigator.clipboard.writeText(el.dataset.copy).then(()=>copied(el,ic("copy")+"Copy")));
+}
+function initBrowser(){
+  const device=/Android/.test(navigator.userAgent)?"android":"desktop";
+  document.querySelector(`[data-card="${device}"]`).classList.add("mine");
+  render();
 }
 
-export {BROWSERS, me, showBrowser};
+export {initBrowser};
