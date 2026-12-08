@@ -2,38 +2,38 @@
   "android": [
     {
       "tag": "v2026.11.1-bwpm",
-      "built": "2026-12-08T13:50:15Z",
-      "patches": "61b6f98",
+      "built": "2026-12-08T14:24:49Z",
+      "patches": "147fa71",
       "assets": [
         {
           "name": "bitwarden-patched-android-v2026.11.1-bwpm-arm64-v8a.apk",
-          "size": 62458712,
-          "sha256": "f0f775b5aaa5b5740987c65f6a548cecfe18ad32e93a706af39d4977128d7cf5"
+          "size": 62454504,
+          "sha256": "bcf7a7d998d24c554c4356913b073847cc9908bee347c3af3bdcfa86d21cc574"
         },
         {
           "name": "bitwarden-patched-android-v2026.11.1-bwpm-armeabi-v7a.apk",
-          "size": 51186530,
-          "sha256": "ef9f9bbf6b6f7dd0caafad30aa0ab4d264902e50808073f068403a54c6185e07"
+          "size": 51178226,
+          "sha256": "6939e553d8ff81ef3bb1817d8b0c1ad9d9b613c16566d353313deabd17d24e85"
         },
         {
           "name": "bitwarden-patched-android-v2026.11.1-bwpm-source.tar.gz",
-          "size": 11357578,
-          "sha256": "032500acf53f25dd5e48dcb92d74ff12885356fd64ccda9cb56c744cd0b91c05"
+          "size": 11349569,
+          "sha256": "065802e2b97941957a1db51e6cfbf1425bb6b62985aca977cb20c17ee58083b3"
         },
         {
           "name": "bitwarden-patched-android-v2026.11.1-bwpm-universal.apk",
-          "size": 154116350,
-          "sha256": "8b100943ed44e9314d670aee53f29ad48cd4c79921161b36742deb43723eb63a"
+          "size": 154108046,
+          "sha256": "5a26edfde5484ccaa8acbb4658f0ba764682b55b6643f7d9ca97107c3f7e3d8d"
         },
         {
           "name": "bitwarden-patched-android-v2026.11.1-bwpm-x86-64.apk",
-          "size": 59591497,
-          "sha256": "a7095afcb5f20cf2daea6904a283042b892cbdc4e2a98210820611011501dc3d"
+          "size": 59587289,
+          "sha256": "9ebe4979d27e8bb0062ac2323d847eec746667b69f909bc4f8dd240a07938d71"
         },
         {
           "name": "bitwarden-patched-android-v2026.11.1-bwpm-x86.apk",
-          "size": 58657594,
-          "sha256": "65d93efb2d5d3d2612476d4c3c7f6e5c10c111a029312192894eac92cdc01e0c"
+          "size": 58653386,
+          "sha256": "0488481f8fbb4485f760ec600e5402864e4c185f5d2ae3d7ce08df9d08f2eb74"
         }
       ]
     },
