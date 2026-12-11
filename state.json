@@ -1,6 +1,38 @@
 {
   "android": [
     {
+      "tag": "v2026.12.0-bwpm",
+      "built": "2026-12-11T15:31:09Z",
+      "patches": "147fa71",
+      "assets": [
+        {
+          "name": "bitwarden-patched-android-v2026.12.0-bwpm-arm64-v8a.apk",
+          "size": 63077008,
+          "sha256": "b7de6c691b1f5a1862e0a610d480bfa5319f33f5343e93febe919fa449bfd1f5"
+        },
+        {
+          "name": "bitwarden-patched-android-v2026.12.0-bwpm-armeabi-v7a.apk",
+          "size": 51804826,
+          "sha256": "239ede24fb26437386f060432dda66a6b61350804b6f54021a75bf1a87f8457a"
+        },
+        {
+          "name": "bitwarden-patched-android-v2026.12.0-bwpm-source.tar.gz",
+          "size": 11376630,
+          "sha256": "fede0e5ed6f6a516b90163452e24f05df9e6134d6d14541fee8517bfdcd1261b"
+        },
+        {
+          "name": "bitwarden-patched-android-v2026.12.0-bwpm-universal.apk",
+          "size": 156815414,
+          "sha256": "277e311e05e9ec334fea3d54ca67e6b81d19f70983d21686ac4beb507e1de805"
+        },
+        {
+          "name": "bitwarden-patched-android-v2026.12.0-bwpm-x86.apk",
+          "size": 59521650,
+          "sha256": "793b25403dcb56811dc1ac7ecb3ecd2305bb3f9b146d9e1f7ed6dc5f1c6915e3"
+        }
+      ]
+    },
+    {
       "tag": "v2026.11.1-bwpm",
       "built": "2026-12-08T14:24:49Z",
       "patches": "147fa71",
