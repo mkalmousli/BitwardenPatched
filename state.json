@@ -303,6 +303,98 @@
   ],
   "desktop": [
     {
+      "tag": "desktop-v2026.11.1",
+      "built": "2026-12-11T15:34:47Z",
+      "patches": "147fa71",
+      "assets": [
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-aarch64.rpm",
+          "size": 141598201,
+          "sha256": "7ac3e20894e1ee2927b733152e1b4a94fdc76373dc37815e824b821bf7262cc1"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-arm64.AppImage",
+          "size": 229359628,
+          "sha256": "583d099133f44052ec9438fc3df6a837fa3321edbfb5b08f7b15be5b7b6353ea"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-arm64.deb",
+          "size": 167377064,
+          "sha256": "61178fb3de48a7c5c8e485ea1ce6b33e6e90636688b613f2200c0c5adb2ecf23"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-arm64.tar.gz",
+          "size": 217440002,
+          "sha256": "288b6302d46c207d71c73024a18b89d03e38df98fc424874853d696bd8cc31db"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1-amd64.deb",
+          "size": 183290708,
+          "sha256": "edf047507c342eb7ac9b426801e16ab4ab0296772c601255debc7eacf704f83e"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1-x86-64.AppImage",
+          "size": 240738009,
+          "sha256": "4e5284d7fa7ef7589f16ac9546a075b3fad2ec63bf0a4e58f8acc590fa13cec1"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1-x86-64.rpm",
+          "size": 152374066,
+          "sha256": "d78e077c97dbcdf0e83b93714e10c15b416821312e907bde289a056135390f85"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1.tar.gz",
+          "size": 228409366,
+          "sha256": "17359d6666b904114e62cd16b45577cfcea4eddc59722d37f6390813a4f1f8ae"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-arm64-2026.11.1-arm64-mac.zip",
+          "size": 155950191,
+          "sha256": "2fd5d5ee2c1eeb63b792aefecebafef3091fdb73bcbb63a72ac8824ed9d5774e"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-arm64-2026.11.1-arm64.dmg",
+          "size": 161174370,
+          "sha256": "cf35f0d7f8c8d66ebfe175cdde3dc86c0e4a5275050fb94279d6941f60dddc88"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-x64-2026.11.1-mac.zip",
+          "size": 159179449,
+          "sha256": "a5471dbcd3be552f10c84ed60763f7070c5fb7fee2afc365f821bfed31e25352"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-x64-2026.11.1.dmg",
+          "size": 164350183,
+          "sha256": "192c5ac054f9b37c689d2671e5fa7df84652b9c99c720296adcf8a8d3a3e3c78"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-source.tar.gz",
+          "size": 54508074,
+          "sha256": "7ccdb291a7bb8039f141fc90f566085e9e3e8703d428e7b075746194bc21dfa0"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-arm64-Portable-2026.11.1.exe",
+          "size": 123367993,
+          "sha256": "fa5b4982615f852551a8357264833e4d5e6137c0f09ddf6520774420199e5025"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-arm64-Setup-2026.11.1.exe",
+          "size": 142548228,
+          "sha256": "9aae419351c3cde4670d94924a2a0d54673f4fab42b4942d57a3707357e23db7"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-x64-Portable-2026.11.1.exe",
+          "size": 129006529,
+          "sha256": "e525124f8c2e48116dfe1e32435f5bb8e23e7cfb3fd84b15388fbe96e841962f"
+        },
+        {
+          "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-x64-Setup-2026.11.1.exe",
+          "size": 148923245,
+          "sha256": "af2d7837b60caafece02ad02052574ada95fdc45d3e57ca0e170c8df7b3fe993"
+        }
+      ]
+    },
+    {
       "tag": "desktop-v2026.11.0",
       "built": "2026-12-08T14:34:37Z",
       "patches": "147fa71",
