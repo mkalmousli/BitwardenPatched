@@ -309,93 +309,93 @@
   "desktop": [
     {
       "tag": "desktop-v2026.11.1",
-      "built": "2026-12-11T15:34:47Z",
-      "patches": "147fa71",
+      "built": "2026-12-13T12:19:19Z",
+      "patches": "cfcb9f5",
       "assets": [
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-aarch64.rpm",
-          "size": 141598201,
-          "sha256": "7ac3e20894e1ee2927b733152e1b4a94fdc76373dc37815e824b821bf7262cc1"
+          "size": 141602933,
+          "sha256": "5be325b4f161a8bcb064142aaa07eec386e39962ef55db0d4acb3192c069f2ec"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-arm64.AppImage",
           "size": 229359628,
-          "sha256": "583d099133f44052ec9438fc3df6a837fa3321edbfb5b08f7b15be5b7b6353ea"
+          "sha256": "08d0627d60b3310e296c8a371a53587a1e7d6769f297ffb3c7698e3b6fd6e764"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-arm64.deb",
-          "size": 167377064,
-          "sha256": "61178fb3de48a7c5c8e485ea1ce6b33e6e90636688b613f2200c0c5adb2ecf23"
+          "size": 167377132,
+          "sha256": "70753c292ae61af1423891f80b1402be39195dfc06ea8671faad3750bdf19af5"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-arm64-2026.11.1-arm64.tar.gz",
-          "size": 217440002,
-          "sha256": "288b6302d46c207d71c73024a18b89d03e38df98fc424874853d696bd8cc31db"
+          "size": 217439936,
+          "sha256": "b798b8427b5886919aabeaf214890ad8920294100fbfcd7f69b790e5431a8dde"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1-amd64.deb",
-          "size": 183290708,
-          "sha256": "edf047507c342eb7ac9b426801e16ab4ab0296772c601255debc7eacf704f83e"
+          "size": 183290220,
+          "sha256": "32424d5459ff54e8637b5ba83c156cd276631e2341cf91f4bf921a89b0110a47"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1-x86-64.AppImage",
-          "size": 240738009,
-          "sha256": "4e5284d7fa7ef7589f16ac9546a075b3fad2ec63bf0a4e58f8acc590fa13cec1"
+          "size": 240738008,
+          "sha256": "c11e9dca6b4bb973dfa143fc40f53f0766c0f40ac9f7a6055cc56235c183933f"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1-x86-64.rpm",
           "size": 152374066,
-          "sha256": "d78e077c97dbcdf0e83b93714e10c15b416821312e907bde289a056135390f85"
+          "sha256": "cfa4239cc469f2da1f00734d290e837405b1732c706971c8baa88f8ff27df024"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-linux-x64-2026.11.1.tar.gz",
-          "size": 228409366,
-          "sha256": "17359d6666b904114e62cd16b45577cfcea4eddc59722d37f6390813a4f1f8ae"
+          "size": 228409353,
+          "sha256": "282de00ff19187066164485fc8dd1d6805c18f42926022dd587c66daae148a94"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-arm64-2026.11.1-arm64-mac.zip",
           "size": 155950191,
-          "sha256": "2fd5d5ee2c1eeb63b792aefecebafef3091fdb73bcbb63a72ac8824ed9d5774e"
+          "sha256": "7fb94125862009abd0d24dadff155dac76395bc5b43b04b7ce0ef48a78fe94fb"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-arm64-2026.11.1-arm64.dmg",
-          "size": 161174370,
-          "sha256": "cf35f0d7f8c8d66ebfe175cdde3dc86c0e4a5275050fb94279d6941f60dddc88"
+          "size": 161174337,
+          "sha256": "f3dd375dd825f3f1165256c4eb2bc3a34bdff2b66b21c6de619d393b2a40e00e"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-x64-2026.11.1-mac.zip",
           "size": 159179449,
-          "sha256": "a5471dbcd3be552f10c84ed60763f7070c5fb7fee2afc365f821bfed31e25352"
+          "sha256": "a0367ad4ab2d34467a41af7a57a212fd7503f46696d3058a3d800f3efd177b9c"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-macos-x64-2026.11.1.dmg",
-          "size": 164350183,
-          "sha256": "192c5ac054f9b37c689d2671e5fa7df84652b9c99c720296adcf8a8d3a3e3c78"
+          "size": 164350103,
+          "sha256": "005f77ae77b418022adbd94c94a587ec15349f283930b6265ad12a61d90103d4"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-source.tar.gz",
-          "size": 54508074,
-          "sha256": "7ccdb291a7bb8039f141fc90f566085e9e3e8703d428e7b075746194bc21dfa0"
+          "size": 54512268,
+          "sha256": "9e94be054f35856f311f0e5648da952f09ffb04fa03a1e0b902bf53570edec2a"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-arm64-Portable-2026.11.1.exe",
-          "size": 123367993,
-          "sha256": "fa5b4982615f852551a8357264833e4d5e6137c0f09ddf6520774420199e5025"
+          "size": 123362426,
+          "sha256": "b704142e29d79d84d37dddcf2500dcf76b43a3aa7a9c41594b7a5e08b47d7bca"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-arm64-Setup-2026.11.1.exe",
-          "size": 142548228,
-          "sha256": "9aae419351c3cde4670d94924a2a0d54673f4fab42b4942d57a3707357e23db7"
+          "size": 142548611,
+          "sha256": "c9d984bd987413e515aee9c7d00b8176495a6bca94b8e08b6965bc4acc2a859c"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-x64-Portable-2026.11.1.exe",
-          "size": 129006529,
-          "sha256": "e525124f8c2e48116dfe1e32435f5bb8e23e7cfb3fd84b15388fbe96e841962f"
+          "size": 129003481,
+          "sha256": "b1d711945cfb5b8993fbd3925ecc17f4c23532fbfe5230ce1b8653a23cf64402"
         },
         {
           "name": "bitwarden-patched-desktop-desktop-v2026.11.1-windows-x64-Setup-2026.11.1.exe",
-          "size": 148923245,
-          "sha256": "af2d7837b60caafece02ad02052574ada95fdc45d3e57ca0e170c8df7b3fe993"
+          "size": 148923769,
+          "sha256": "68d75db7cfc9f2df1d9e22bf4d21b7ae6d887116487c2f0e4f2caf25b5a03783"
         }
       ]
     },
