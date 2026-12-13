@@ -189,33 +189,33 @@
   "browser": [
     {
       "tag": "browser-v2026.11.1",
-      "built": "2026-12-10T23:02:21Z",
-      "patches": "147fa71",
+      "built": "2026-12-13T12:17:05Z",
+      "patches": "cfcb9f5",
       "assets": [
         {
           "name": "bitwarden-patched-2026.11.1.crx",
           "size": 34034036,
-          "sha256": "12d79016493f0cb7a034f2c4b299831bfc1dedf81047a830dcdda71100c95f8e"
+          "sha256": "cccc7cf928b2eeab461456844520fcafa73058608cfd7e8d820ba7204019d50a"
         },
         {
           "name": "bitwarden-patched-2026.11.1.xpi",
-          "size": 28212683,
-          "sha256": "5cfa450533df7bc3ba8a38e5a30cf1b786ff7617689edfcf8e544a35878a2242"
+          "size": 28212688,
+          "sha256": "ac23665b25a7d92d50f5ad548b193e2734588776a171c682e9ae1fc29b9499cf"
         },
         {
           "name": "bitwarden-patched-browser-browser-v2026.11.1-oss-dist-chrome.zip",
           "size": 34208116,
-          "sha256": "4eff44f5c7f2e663b36b18ea231488a8e3b71643650f8e2a97a455b9362237c9"
+          "sha256": "95661c3a51be1b9adf2aae7b1b211033591681a1a9d2d96f90270fc33f5c5282"
         },
         {
           "name": "bitwarden-patched-browser-browser-v2026.11.1-oss-dist-firefox.zip",
           "size": 26909441,
-          "sha256": "fe67c932b7484463b60672d80ddd9f4b90004ee8644e79810ca4b4247498510a"
+          "sha256": "e00341716085157c4ecd802d7a6bdec179963319047c38feda08a08198764204"
         },
         {
           "name": "bitwarden-patched-browser-browser-v2026.11.1-source.tar.gz",
-          "size": 56869275,
-          "sha256": "d12e5a998a87809ecbc770d5c1bff8405fa31db29c1ca70782b5c00d24c3dfaf"
+          "size": 56868888,
+          "sha256": "dcf5be95810e3c62aa0f1a09bd930d81ee0184d860bc7b2c48f1506b516d7d18"
         }
       ]
     },
