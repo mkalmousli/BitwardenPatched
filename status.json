@@ -1,22 +1,20 @@
 {
   "android": {
-    "ok": false,
-    "failed": [
-      "build (android, x86_64, ubuntu-latest, 0, x86_64)"
-    ],
-    "time": "2026-12-11T15:35:53Z",
-    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/48810484432"
+    "ok": true,
+    "failed": [],
+    "time": "2026-12-13T12:20:24Z",
+    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/49105844908"
   },
   "browser": {
     "ok": true,
     "failed": [],
-    "time": "2026-12-10T23:03:20Z",
-    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/48666224118"
+    "time": "2026-12-13T12:20:24Z",
+    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/49105844908"
   },
   "desktop": {
     "ok": true,
     "failed": [],
-    "time": "2026-12-11T15:35:53Z",
-    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/48810484432"
+    "time": "2026-12-13T12:20:24Z",
+    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/49105844908"
   }
 }
