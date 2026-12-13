@@ -1,5 +1,5 @@
 """Platform build commands; source checkout and artifact collection live in nano.py."""
-import glob, os, re, sys
+import glob, os, re, subprocess as sp, sys, time
 import brand
 from build_utils import run, sub, HERE
 
@@ -23,9 +23,19 @@ def android(src):
     # Speed: no lint (it only checks, never changes the APK), parallel project execution, a larger heap, the build cache.
     init = f"{src}/../speed.init.gradle"
     open(init, "w").write('allprojects { tasks.configureEach { if (name.startsWith("lint")) enabled = false } }\n')
-    run(src, "./gradlew", "app:assembleFdroidRelease", "-q", "--parallel", "--build-cache", "--init-script", init,
-        "-Dorg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC", "-Dkotlin.compiler.execution.strategy=in-process",
-        "-Pkotlin.incremental=false", "-Dorg.gradle.workers.max=4")
+    gradle = ("./gradlew", "app:assembleFdroidRelease", "-q", "--parallel", "--build-cache", "--init-script", init,
+              "-Dorg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC", "-Dkotlin.compiler.execution.strategy=in-process",
+              "-Pkotlin.incremental=false", "-Dorg.gradle.workers.max=4")
+    # Plugin and dependency downloads fail now and then; one bad response must not cost an ABI.
+    for attempt in (1, 2, 3):
+        try:
+            run(src, *gradle)
+            break
+        except sp.CalledProcessError:
+            if attempt == 3:
+                raise
+            print(f"Gradle failed (attempt {attempt} of 3), retrying", flush=True)
+            time.sleep(60 * attempt)
     ks, pw = keystore()
     apksigner = sorted(glob.glob(f"{os.environ['ANDROID_HOME']}/build-tools/*/apksigner"))[-1]
     for unsigned in glob.glob(f"{src}/app/build/outputs/apk/fdroid/release/*.apk"):
