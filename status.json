@@ -12,9 +12,11 @@
     "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/50169241674"
   },
   "desktop": {
-    "ok": true,
-    "failed": [],
-    "time": "2026-12-13T12:20:24Z",
-    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/49105844908"
+    "ok": false,
+    "failed": [
+      "build (desktop, macos-x64, macos-15-intel, macos-x64, 0)"
+    ],
+    "time": "2026-12-18T05:47:46Z",
+    "url": "https://github.com/mkalmousli/BitwardenPatched/actions/runs/50232249914"
   }
 }
