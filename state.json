@@ -188,6 +188,38 @@
   ],
   "browser": [
     {
+      "tag": "browser-v2026.11.3",
+      "built": "2026-12-29T20:12:27Z",
+      "patches": "cfcb9f5",
+      "assets": [
+        {
+          "name": "bitwarden-patched-2026.11.3.crx",
+          "size": 34040370,
+          "sha256": "60a6ef72079cc7385c8aaae2a116a00e7b12c8230363a1b8065d534981a491a6"
+        },
+        {
+          "name": "bitwarden-patched-2026.11.3.xpi",
+          "size": 28219620,
+          "sha256": "b6d39682d987eae2d494b1cee3f8f5e99334aa3a12427dc2da65047823e861b7"
+        },
+        {
+          "name": "bitwarden-patched-browser-browser-v2026.11.3-oss-dist-chrome.zip",
+          "size": 34214019,
+          "sha256": "ffff0fd7b68e23e5bc7fed402d4b790009cc247c6a182cfc5f67dc75b222f1cd"
+        },
+        {
+          "name": "bitwarden-patched-browser-browser-v2026.11.3-oss-dist-firefox.zip",
+          "size": 26916225,
+          "sha256": "70fe10b7ff706370a057a823271fc2cda1f08e37ce9c36f37557108e2e771910"
+        },
+        {
+          "name": "bitwarden-patched-browser-browser-v2026.11.3-source.tar.gz",
+          "size": 56868887,
+          "sha256": "5bf85d4eceffd7acff594fd2621117bb3356acf4b8aa1848ad9aa995ae22f663"
+        }
+      ]
+    },
+    {
       "tag": "browser-v2026.11.2",
       "built": "2026-12-17T22:37:40Z",
       "patches": "cfcb9f5",
